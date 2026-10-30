@@ -32,7 +32,10 @@ in
       };
     };
   };
-  home.packages = with pkgs; [
-    opencode-desktop
-  ];
+  home.packages = lib.mkIf enable-godot (
+    with pkgs;
+    [
+      godot
+    ]
+  );
 }

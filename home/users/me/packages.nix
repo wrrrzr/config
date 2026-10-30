@@ -14,6 +14,7 @@
     fastfetch
     ffmpeg-full
     file
+    foliate
     gcc
     gdb
     gettext
