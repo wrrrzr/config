@@ -11,6 +11,12 @@ in
       experimental = {
         disable_paste_summary = true;
       };
+      permission = {
+        external_directory = {
+          "/tmp/*" = "allow";
+          "/tmp/**" = "allow";
+        };
+      };
     };
   };
   programs.mcp = {
