@@ -66,18 +66,7 @@
 
   programs.nix-ld.enable = true;
   hardware.bluetooth.enable = true;
-  systemd.network = {
-    enable = true;
-    networks = {
-      "50-wlan0" = {
-        matchConfig.Name = "wlan0";
-        DHCP = "ipv4";
-        ntp = [ "192.168.0.1" ];
-      };
-    };
-  };
   networking = {
-    useNetworkd = true;
     wireless.iwd = {
       enable = true;
       settings = {
