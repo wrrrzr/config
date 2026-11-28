@@ -18,7 +18,6 @@
     ./samba.nix
     ./screen.nix
     ./security.nix
-    ./transmission.nix
     ./unfree.nix
     ./users.nix
     ./zapret.nix

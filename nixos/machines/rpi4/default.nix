@@ -1,6 +1,5 @@
 {
   pkgs,
-  lib,
   modulesPath,
   inputs,
   ...
@@ -23,14 +22,58 @@
     };
     openssh.enable = true;
     screen.enable = true;
-    transmission.enable = true;
     avahi.enable = true;
     users = {
       enable = true;
       home-manager = true;
       users.tux.enable = true;
+      extraGroups = [ "media" ];
     };
   };
+
+  services.transmission = {
+    enable = true;
+    package = pkgs.transmission_4;
+    openRPCPort = true;
+    settings = {
+      rpc-port = 9091;
+      rpc-bind-address = "0.0.0.0";
+      rpc-whitelist = "192.168.0.*";
+      rpc-authentication-required = true;
+      rpc-username = "your_username";
+      rpc-password = "your_password";
+    };
+  };
+
+  services.slskd = {
+    enable = true;
+    environmentFile = "/etc/secret/slskd.env";
+    openFirewall = true;
+    domain = null;
+    settings = {
+      shares = {
+        directories = [
+          "/srv/media/music"
+        ];
+      };
+      web = {
+        port = 5030;
+      };
+    };
+  };
+
+  users = {
+    groups = {
+      media = {
+        gid = 1001;
+      };
+    };
+    users = {
+      transmission.extraGroups = [ "media" ];
+      slskd.extraGroups = [ "media" ];
+    };
+  };
+  systemd.services.transmission.serviceConfig.BindPaths = [ "/srv/media" ];
 
   networking = {
     useNetworkd = true;
@@ -38,21 +81,13 @@
       enable = true;
       networks."Bruno".psk = "13031991";
     };
+    firewall.allowedTCPPorts = [ 5030 ];
   };
 
   security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
 
   hardware = {
-    deviceTree = {
-      enable = true;
-      filter = lib.mkForce "*rpi-4-*.dtb";
-    };
+    deviceTree.enable = true;
     raspberry-pi."4" = {
       pwm0.enable = true;
       leds = {
@@ -64,10 +99,7 @@
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.loader.timeout = 0;
-  boot.kernelParams = [
-    "quiet"
-    "snd_bcm2835.enable_hdmi=1"
-  ];
+  boot.kernelParams = [ "quiet" ];
   boot.initrd.availableKernelModules = [ "xhci_pci" ];
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/44444444-4444-4444-8888-888888888888";
