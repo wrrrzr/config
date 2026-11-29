@@ -88,6 +88,7 @@ in
     users = {
       transmission.extraGroups = [ "media" ];
       slskd.extraGroups = [ "media" ];
+      jellyfin.extraGroups = [ "media" ];
     };
   };
   systemd.services.transmission.serviceConfig.BindPaths = [ mediapath ];
@@ -99,6 +100,17 @@ in
       networks."Bruno_5G".psk = "13031991";
     };
     firewall.allowedTCPPorts = [ 5030 ];
+  };
+
+  services.jellyfin = {
+    enable = true;
+    openFirewall = true;
+  };
+
+  services.syncthing = {
+    enable = true;
+    group = "media";
+    openDefaultPorts = true;
   };
 
   security.rtkit.enable = true;
