@@ -96,7 +96,7 @@ in
     useNetworkd = true;
     wireless = {
       enable = true;
-      networks."Bruno".psk = "13031991";
+      networks."Bruno_5G".psk = "13031991";
     };
     firewall.allowedTCPPorts = [ 5030 ];
   };
