@@ -107,12 +107,6 @@ in
     openFirewall = true;
   };
 
-  services.syncthing = {
-    enable = true;
-    group = "media";
-    openDefaultPorts = true;
-  };
-
   security.rtkit.enable = true;
 
   hardware = {
