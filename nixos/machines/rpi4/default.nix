@@ -5,6 +5,9 @@
   ...
 }:
 
+let
+  mediapath = "/srv/media";
+in
 {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
@@ -53,13 +56,27 @@
     settings = {
       shares = {
         directories = [
-          "/srv/media/music"
+          "${mediapath}/music"
         ];
       };
       web = {
         port = 5030;
       };
     };
+  };
+
+  systemd.services.systemd-tmpfiles-setup.unitConfig.RequiresMountsFor = [
+    mediapath
+  ];
+
+  systemd.tmpfiles.rules = [
+    "d ${mediapath} 2775 root media - -"
+  ];
+
+  fileSystems.${mediapath} = {
+    device = "/dev/disk/by-label/MEDIA";
+    fsType = "ext4";
+    options = [ "nofail" ];
   };
 
   users = {
@@ -73,7 +90,7 @@
       slskd.extraGroups = [ "media" ];
     };
   };
-  systemd.services.transmission.serviceConfig.BindPaths = [ "/srv/media" ];
+  systemd.services.transmission.serviceConfig.BindPaths = [ mediapath ];
 
   networking = {
     useNetworkd = true;
