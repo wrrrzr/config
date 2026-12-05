@@ -24,6 +24,7 @@
     inkscape
     keepassxc
     kitty
+    letos
     libnotify
     libtool
     lolcat
@@ -43,7 +44,6 @@
     quickemu
     ripgrep
     smartmontools
-    sqlitestudio
     supertuxkart
     tree
     unzip

@@ -32,7 +32,9 @@
   nixpkgs.hostPlatform = lib.mkDefault system;
   boot.tmp.useTmpfs = lib.mkDefault true;
   boot.kernel.sysctl."kernel.sysrq" = 1;
-  services.journald.extraConfig = "SystemMaxUse=100M";
+  services.journald.settings.Journal = {
+    SystemMaxUse = "100M";
+  };
 
   nix.settings.experimental-features = [
     "nix-command"
